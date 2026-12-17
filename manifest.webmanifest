@@ -1,0 +1,18 @@
+{
+  "name": "ADK 부스 대기 접수",
+  "short_name": "부스 접수",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#175ee5",
+  "background_color": "#f5f7fb",
+  "icons": [
+    {
+      "src": "app.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
