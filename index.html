@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#ffffff">
 <meta name="kiosk-api" content="https://drhs-adk-kiosk.giftedwolf16.chatgpt.site">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-i4aPE4ELJO3ajcouvh/2xmEBrDPdtLUO6WTFfR4sYAI=' 'sha256-VCl8UhuTbQwyhpCZw2jT9skonN7ue10rzOQsvAN5gQI=' 'sha256-X/GbcOipHvruZbPYXxB4Y2gHctdrtTi5xxaONt9H1Hk=' 'sha256-vzNTWxdi+tKD7y7DSC2CYEESZLQDVfuXfquFpZGXd4U=' 'sha256-TrzETVZlbRDzYaMXWAf1eLspl0IKHr1DUeQL2Z3/8NM='; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-i4aPE4ELJO3ajcouvh/2xmEBrDPdtLUO6WTFfR4sYAI=' 'sha256-VCl8UhuTbQwyhpCZw2jT9skonN7ue10rzOQsvAN5gQI=' 'sha256-SD/qbLxcK+K8Hvyiy43hLrNryeSTm5A6ZhDEBVKjVpA=' 'sha256-vzNTWxdi+tKD7y7DSC2CYEESZLQDVfuXfquFpZGXd4U=' 'sha256-7zBruzImvI0XpXY0MAS2F8V8sg2lZOvP/KUNGSAs1LQ='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <title>ADK | 대륜고등학교 부스 모바일 신청</title>
 <meta name="description" content="대륜고등학교 ADK 노래방 부스의 대기 인원과 호출 번호를 확인하고 QR 입장권을 발급받으세요.">
 <meta name="referrer" content="no-referrer">
@@ -1531,9 +1531,10 @@ for(const btn of $('roles').children)btn.onclick=()=>{
   $('grade').value='';$('classNo').value='';
   $('seat').hidden=role!=='학생';const other=role==='기타';
   txt('groupLabel',other?'소속':'학교');$('group').value='';
-  schoolPicker.reset(other);
+  $('group').enterKeyHint=other?'next':'search';schoolPicker.reset(other);
 };
 for(const btn of $('channels').children)btn.onclick=()=>{
+  if(channel===btn.dataset.channel&&channel!=='none')return;
   select('channels',btn);channel=btn.dataset.channel;
   const enabled=channel!=='none',sms=channel==='sms';
   $('delivery').hidden=!enabled;$('contact').required=enabled;
@@ -1573,14 +1574,14 @@ function terms(){
   txt('termsTitle',typeof assisted!=='undefined'&&assisted?'신청자 동의 확인':'개인정보 수집·이용');
   txt('requiredData','이름, 방문 유형, 학교 또는 소속, 대기·입장권 정보, 동의 기록'+(phone?', 입장권 복구용 브라우저 번호':''));
   $('extraRow').hidden=!extra.length;$('contactRow').hidden=channel==='none';
-  txt('extraText',extra.join(', ')+' 이용에 동의합니다. (동명이인 확인·곡 준비)');
-  txt('contactText',(channel==='sms'?'휴대폰 번호':'이메일')+'를 순번 안내'+(channel==='email'&&state.channels.includes(channel)?'와 입장권 전송':'')+'에 사용하는 데 동의합니다.');
+  txt('extraText',extra.join(', ')+' 이용에 동의합니다. ('+[studentSeat()?'동명이인 확인':'',songPicker.value?'신청곡 준비':''].filter(Boolean).join('·')+')');
+  txt('contactText',(channel==='sms'?'휴대폰 번호를':'이메일 주소를')+' 순번 안내'+(channel==='email'&&state.channels.includes(channel)?'와 입장권 전송':'')+'에 사용하는 데 동의합니다.');
   for(const id of ['ageOK','collectOK','extraOK','consent','boardOK'])$(id).checked=false;
   $('contact').blur();scrollForm();
 }
 $('backToNotify').onclick=()=>step(true);
 function openRegistration(){
-  role=null;
+  role=null;channel=null;$('backToNotify').disabled=false;
   request=crypto.randomUUID();$('visit').reset();songPicker.reset();$('roles').firstElementChild.click();
   $('issued').hidden=true;$('visit').hidden=false;$('submit').disabled=false;
   step(false);choices.sync();lastTouch=Date.now();if(!$('enroll').open)$('enroll').showModal();
@@ -1603,14 +1604,14 @@ $('visit').onsubmit=async e=>{
   }
   const push=typeof pushSelection==='function'?pushSelection():null;
   const permission={version:'2026-12-17',age:$('ageOK').checked,collect:$('collectOK').checked,board:$('boardOK').checked,extra:$('extraOK').checked,push:!!push};
-  $('submit').disabled=true;$('prev').disabled=true;
+  $('submit').disabled=true;$('backToNotify').disabled=true;
   const active=request;
   try{
     const result=await submitRegistration({request,device:registrationDevice(),type:role,schoolProof:schoolPicker.proof,song:songPicker.value,name:$('name').value,group:$('group').value,
       seat:studentSeat(),channel,contact:$('contact').value,permission,push,autoDelivery:state.channels.includes(channel),consent:$('consent').checked});
     if(active!==request||!$('enroll').open)return;
     showReceipt(result,active);
-  }catch(err){if(active===request){toast(err.message);$('submit').disabled=false}}finally{$('prev').disabled=false}
+  }catch(err){if(active===request){toast(err.message);$('submit').disabled=false}}finally{if(active===request)$('backToNotify').disabled=false}
 };
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 </script>
@@ -1793,9 +1794,10 @@ $('optPush').onclick=async()=>{
   try{
     const permission=await Notification.requestPermission();
     if(permission!=='granted')return txt('pushExplanation','알림을 허용하지 않아도 순번을 확인할 수 있습니다.');
-    const [reg,key]=await Promise.all([swReady,applicationKey]);
+    const [reg,key]=await Promise.race([Promise.all([swReady,applicationKey]),new Promise((_,reject)=>setTimeout(()=>reject(Error()),12000))]);
     if(!reg||!key)throw Error();
     const serverKey=Uint8Array.from(atob(key.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+    if(!before||before!==request||!$('enroll').open)return;
     const subscription=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:serverKey});
     if(request!==before||!$('enroll').open){if(!device)await subscription.unsubscribe();return}
     pushSub=subscription.toJSON();presentPush(true);
