@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#ffffff">
 <meta name="kiosk-api" content="https://drhs-adk-kiosk.giftedwolf16.chatgpt.site">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-i4aPE4ELJO3ajcouvh/2xmEBrDPdtLUO6WTFfR4sYAI=' 'sha256-poO1s8n0fYf/om92MKyO/J8P771flXhnFSd8+C0neSM=' 'sha256-iu14kLZGyr5LTLMXbeshfHP3mRk+Krx1cB4FuaREhRg=' 'sha256-vzNTWxdi+tKD7y7DSC2CYEESZLQDVfuXfquFpZGXd4U=' 'sha256-7zBruzImvI0XpXY0MAS2F8V8sg2lZOvP/KUNGSAs1LQ='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-i4aPE4ELJO3ajcouvh/2xmEBrDPdtLUO6WTFfR4sYAI=' 'sha256-mlO1exuo68Cdp/ccYOzlSyg42xdDq2QYukyt6QgY9Po=' 'sha256-t5NPRjWw4wQrzCGiD1UmZi+aX5SafcwT/qT/jTbrCsw=' 'sha256-vzNTWxdi+tKD7y7DSC2CYEESZLQDVfuXfquFpZGXd4U=' 'sha256-o3J6ZwrJUSgIECbCJ21WbtRFY3ieccmPpcmbpnur9pU='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <title>ADK | 대륜고등학교 부스 모바일 신청</title>
 <meta name="description" content="대륜고등학교 ADK 노래방 부스의 대기 인원과 호출 번호를 확인하고 QR 입장권을 발급받으세요.">
 <meta name="referrer" content="no-referrer">
@@ -176,7 +176,6 @@ aside h3{font-size:27px}
 #keyRows button{width:0;flex:1;min-height:clamp(42px,7.6svh,70px);border-radius:12px;font-size:22px;padding:0}
 #keyRows .function{font-size:17px;flex:1.15}
 #keyRows button.primary{flex:1.8}
-#buffer{display:block;padding:12px 16px;background:var(--sheet);font-size:23px;margin:18px 0;border-radius:14px;white-space:nowrap;overflow-x:auto;min-height:61px}
 @media(min-width:801px) and (max-height:810px){
  #enroll{padding:21px 30px}
  #enroll .choices{margin:15px 0}
@@ -1334,12 +1333,12 @@ html.immersive {--head:0px}
    <p>접수 취소, 입장 또는 응대 종료 시 삭제합니다. 미처리 신청은 24시간 후 만료됩니다. 자동 호출 발송이 접수되면 연락처는 먼저 삭제합니다.</p>
    <p>동의를 거부할 수 있습니다. ‘입력 안 함’을 선택해도 대기 신청과 QR 입장이 가능합니다.</p>
   </section>
-  <p>ADK · 2026년 12월 17일 시행</p>
+  <p>ADK · 2026년 12월 18일 시행</p>
   <h3>부스 신청과 입장</h3>
   <p>운영자 ADK는 대기자 구분, 현장 확인과 입장권 발급을 위해 방문 유형, 이름, 학교 또는 소속, 순번, 신청 시각, 동의 항목과 처리 상태, 일회용 QR 식별 정보를 이용합니다. 휴대폰 신청은 순번 조회와 입장권 복구를 위해 브라우저에 무작위 번호를 저장하며 서버에는 이 번호의 해시값을 기록합니다. 이름이나 연락처는 브라우저 저장소에 저장하지 않습니다.</p>
   <p>필수 수집에 동의하지 않으면 온라인 신청을 할 수 없습니다. 만 14세 미만은 이 화면에 정보를 입력하지 말고 보호자와 함께 부스 운영자에게 문의해 주세요.</p>
   <h3>선택 사항</h3>
-  <p>학년·반은 동명이인 확인에, 반주기 종류와 곡 번호는 신청곡 준비에 씁니다. 연락처를 제공하면 전화번호 또는 이메일 한 가지를 순번·입장 안내와 신청 관련 개별 연락에 이용합니다. 이메일 발송이 설정된 경우 QR 입장권도 보냅니다. 자동 발신을 이용할 수 있으면 해당 방식을 신청 전에 표시합니다. 알림에는 광고를 넣지 않습니다.</p>
+  <p>학년·반은 동명이인 확인에, 반주기 종류와 곡 번호는 신청곡 준비에 씁니다. 연락처를 제공하면 전화번호 또는 이메일 한 가지를 순번·입장 안내와 신청 관련 개별 연락에 이용합니다. QR 입장권 메일은 이메일 발송이 설정된 키오스크에서 직접 신청한 경우에만 보냅니다. 자동 발신을 이용할 수 있으면 해당 방식을 신청 전에 표시합니다. 알림에는 광고를 넣지 않습니다.</p>
   <p>안내 화면 표시에 동의하면 대기하는 동안 부스 방문자가 순번을 구분할 수 있도록 가린 이름과, 연락처를 입력한 경우 휴대폰 끝 네 자리 또는 이메일 아이디 앞부분을 보여 줍니다. 거절하면 번호와 순서만 표시합니다. 현장 방문자에게 별도 보관·이용 권한을 주지 않습니다.</p>
   <p>기기 알림에 동의하면 브라우저의 푸시 주소와 공개키, 인증 정보를 대기·호출 및 신청 관련 개별 안내에 사용합니다. 휴대폰 입장권에도 관리자가 보낸 안내가 표시됩니다. 사이트 알림 권한은 기기 설정에서 끌 수 있습니다. 모든 선택 항목은 거절해도 접수할 수 있으며 해당 기능만 이용할 수 없습니다.</p>
   <h3>보관과 삭제</h3>
@@ -1564,7 +1563,7 @@ function paintTicket(t){
   txt('phoneNumber',pad(t.num));
   txt('position',t.position===0?'입장해 주세요':t.position?'대기 '+t.position+'번째':'접수 완료');
   $('position').classList.toggle('called',t.position===0);
-  txt('mailResult',!stored?'이 창을 닫으면 입장권을 다시 열 수 없습니다.':t.mail==='sending'?'입장권 메일을 보내고 있습니다.':t.mail==='accepted'?'입장권 메일 발송이 접수되었습니다.':t.mail==='uncertain'?'메일 발송을 확인하지 못했습니다.':'');
+  txt('mailResult',stored?'':'이 창을 닫으면 입장권을 다시 열 수 없습니다.');
   $('network').hidden=true;
 }
 function showReceipt(result){
@@ -1650,9 +1649,10 @@ function boardMode(show){
 $('numberOnly').onclick=()=>boardMode(false);
 $('showMasked').onclick=()=>boardMode(true);
 const staffEntry=()=>typeof assisted!=='undefined'&&assisted;
+const kioskTicketMail=()=>typeof pushSelection!=='function'&&!staffEntry();
 function contactInfo(){
   const sms=channel==='sms',auto=state.channels.includes(channel);
-  txt('privacy',auto?(sms?'SOLAPI로 순번 안내 문자를 보냅니다.':'Gmail로 입장권과 안내 메일을 보냅니다.'):'운영자가 순번 안내에만 사용합니다.');
+  txt('privacy',auto?(sms?'SOLAPI로 순번 안내 문자를 보냅니다.':kioskTicketMail()?'Gmail로 입장권과 안내 메일을 보냅니다.':'Gmail로 순번·입장 안내를 보냅니다.'):'운영자가 순번 안내에만 사용합니다.');
   txt('contactTermsTitle',(sms?'휴대폰 번호':'이메일 주소')+' 수집·이용 약관');
   txt('contactPurpose','ADK는 '+(sms?'휴대폰 번호를':'이메일 주소를')+' 순번·입장 안내와 신청 관련 연락에 사용합니다. '+$('privacy').textContent);
 }
@@ -1736,9 +1736,9 @@ function terms(){
   txt('requiredData','이름, 방문 유형, 학교 또는 소속, 대기·입장권 정보, 동의 기록'+(phone?', 입장권 복구용 브라우저 번호':''));
   $('extraRow').hidden=!extra.length;$('contactRow').hidden=channel==='none';
   txt('extraText',extra.join(', ')+' 이용에 동의합니다. ('+[studentSeat()?'동명이인 확인':'',songPicker.value?'신청곡 준비':''].filter(Boolean).join('·')+')');
-  txt('contactText',(channel==='sms'?'휴대폰 번호를':'이메일 주소를')+' 순번·입장 안내'+(channel==='email'&&contactAuto?'와 입장권 전송':'')+'에 사용하는 데 동의합니다.');
+  txt('contactText',(channel==='sms'?'휴대폰 번호를':'이메일 주소를')+' 순번·입장 안내'+(channel==='email'&&contactAuto&&kioskTicketMail()?'와 입장권 전송':'')+'에 사용하는 데 동의합니다.');
   const detail=channel==='none'?'':channel==='sms'?'과 휴대폰 끝 네 자리':'과 이메일 아이디 앞부분';
-  txt('boardText',maskedMode?'현장 방문자가 대기 순서를 확인할 수 있도록 안내 화면에 가린 이름'+detail+' 표시에 동의합니다.':'순번 안내 화면에 번호와 순서만 표시되는 것을 확인했습니다.');
+  txt('boardText',maskedMode?'현장 순번 안내 화면에 가린 이름'+detail+' 표시에 동의합니다.':'안내 화면에는 번호와 순서만 표시됩니다.');
   resetChecks();
   for(const el of visibleChecks())el.required=true;
   updateChecks();
@@ -1943,7 +1943,7 @@ if(supported&&(!isApplePhone||standalone())){
 function presentPush(enabled){
   $('optPush').setAttribute('aria-pressed',String(enabled));
   txt('optPush',enabled?'✓ 기기 알림 켜짐 · 해제':'기기 알림 켜기');
-  txt('pushExplanation',enabled?'호출 및 순서 안내를 기기 알림으로 받습니다.':'선택 시 호출 안내용 푸시 주소와 키 사용에 동의합니다. 신청 종료 시 삭제하며, 거절해도 신청할 수 있습니다.');
+  txt('pushExplanation',enabled?'호출과 신청 관련 개별 안내를 알림으로 받습니다.':'선택 시 호출과 개별 안내용 푸시 주소와 키 사용에 동의합니다. 신청 종료 시 삭제하며, 거절해도 신청할 수 있습니다.');
 }
 async function removeSubscription(){
   pushSub=null;presentPush(false);
