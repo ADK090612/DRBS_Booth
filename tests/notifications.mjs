@@ -6,6 +6,7 @@ const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
 const script=id=>page.split('<!-- assets/'+id+'.js -->')[1].split('<script>')[1].split('</script>')[0];
 assert(!page.includes('data-channel="email"'));
 assert(page.includes('id="visitPhone"')&&page.includes('id="pushOK"'));
+assert(!/id="(boardMode|numberOnly|showMasked)"/.test(page));
 const handlers={},shown=[],receipts=[];
 const scope='https://example.invalid/DRBS_Booth/';
 const self={addEventListener:(k,v)=>handlers[k]=v,registration:{scope,
@@ -60,4 +61,5 @@ $('allOK').checked=true;$('allOK').onchange();assert($('pushOK').checked&&$('pus
 allow=false;await step();assert(!$('notify').hidden&&!sent);
 allow=true;await $('optPush').click();await step();$('allOK').checked=true;$('allOK').onchange();
 await step();assert(sent.permission.push&&sent.permission.phone&&sent.push);assert.equal(sent.channel,'none');assert.equal(sent.contact,'');
+assert(sent.permission.board&&sent.permission.boardConfirmed);assert.match($('boardText').textContent,/가린 이름과 휴대폰 끝 네 자리/);
 console.log('Verified required mobile notifications, permission denial, stale subscription, consent, device display and fallback de-duplication.');

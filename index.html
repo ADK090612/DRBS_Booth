@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#ffffff">
 <meta name="kiosk-api" content="https://drhs-adk-kiosk.giftedwolf16.chatgpt.site">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-npvgK8b75jzBoTMF9W7Ecc1jUQMWWeRN+LrgmJ4Vd7M=' 'sha256-E3TOATPnvOCYw0sfnrqBl3i1faS8v0q3cBmeG8G+jvM=' 'sha256-Fb/9+OJcFGlZ7+D6/hFe56SQtQt2JavnXu6kuZmg+jw=' 'sha256-YwZrf7i5VZagac71edZGjtcBS9hbbBYOtBuoVTugJw8=' 'sha256-U10tIptIHa2KMd2YezzcUo57RsIsPHHYNJhjJzEuO5k=' 'sha256-09hpdlAtJOlHT8BTqR5KXE6PjcNAL15nbf/mFvFUoS0='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-npvgK8b75jzBoTMF9W7Ecc1jUQMWWeRN+LrgmJ4Vd7M=' 'sha256-E3TOATPnvOCYw0sfnrqBl3i1faS8v0q3cBmeG8G+jvM=' 'sha256-Fb/9+OJcFGlZ7+D6/hFe56SQtQt2JavnXu6kuZmg+jw=' 'sha256-FD42sUO0RBzMq8JRyRcrVWMr1z4x7Zm6QPkelWHTwsk=' 'sha256-U10tIptIHa2KMd2YezzcUo57RsIsPHHYNJhjJzEuO5k=' 'sha256-09hpdlAtJOlHT8BTqR5KXE6PjcNAL15nbf/mFvFUoS0='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <title>ADK | 대륜고등학교 부스 모바일 신청</title>
 <meta name="description" content="대륜고등학교 ADK 노래방 부스의 대기 인원과 호출 번호를 확인하고 QR 입장권을 발급받으세요.">
 <meta name="referrer" content="no-referrer">
@@ -936,25 +936,19 @@ html.immersive {--head:0px}
 #enroll .contactHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--type)}
 #enroll .contactHead #contactLabel{margin:0}
 #enroll .contactHead .policyLink{font-size:.9em}
-#enroll #boardModeLabel{font-size:var(--type);font-weight:640;color:var(--ink);margin:1.65dvh 0 0}
-#enroll #boardMode{margin:9px 0 0}
-#enroll #boardMode button{font-size:var(--type);min-height:var(--control);padding-inline:4px}
-#enroll #boardMode button+button{flex:1.45}
 #contactSummary{padding:1em;background:var(--blue-tint);border-radius:16px;margin-bottom:1em}
 #contactSummary h3{margin:0 0 .5em;color:var(--blue)}
 #enroll #agreements #allRow{border:0;color:var(--blue);padding:clamp(12px,1.4dvh,22px) 1em;border-radius:16px;background:var(--blue-tint);font-weight:730;margin:0 0 5px}
 #enroll #agreements #selectedCount{margin-left:auto;font-variant-numeric:tabular-nums;font-size:.9em}
 @media(max-width:570px){
- #enroll #boardModeLabel,#enroll #boardMode button,#enroll #channelNote{font-size:1rem}
- #enroll #boardMode button{min-height:48px}
- #enroll #boardMode button+button{flex:1.7}
+ #enroll #channelNote{font-size:1rem}
  #enroll #notify #review{padding:12px 15px}
  #enroll #notify .formBody{padding-top:12px}
  #enroll #notify #privacy{font-size:.925rem}
 }
 @media(max-height:820px) and (orientation:landscape){
- #enroll #boardMode button,#enroll #channels button{min-height:45px}
- #enroll #boardModeLabel,#enroll #channelNote{margin-top:8px}
+ #enroll #channels button{min-height:45px}
+ #enroll #channelNote{margin-top:8px}
  #enroll #notify #review{padding:10px 18px;margin-top:12px}
  #enroll #review>div{min-height:1.45em}
  #enroll #notify .contactHead{margin-top:-6px}
@@ -964,6 +958,9 @@ html.immersive {--head:0px}
 #enroll #phoneField label{margin:0}
 #enroll #notify #phoneField input{margin-top:4px}
 #enroll #phoneField + #channelNote{margin-top:1.6dvh}
+
+#enroll #kioskSmsRow{display:flex;align-items:center;gap:12px;margin:1.5dvh 0 0;min-height:48px;font-size:var(--type)}
+#enroll #kioskSmsOpt{width:1.25em;height:1.25em;margin:0;accent-color:var(--primary)}
 
 </style>
 
@@ -1432,11 +1429,7 @@ dialog.arrival::backdrop{background:var(--surface);backdrop-filter:none}
     <input id="contact" autocapitalize="none" maxlength="160" autocomplete="off" spellcheck="false">
     <p class="note" id="privacy" hidden></p>
    </div>
-   <p class="note" id="boardModeLabel">순번 안내 화면 표시</p>
-   <div class="choices" id="boardMode" role="group" aria-labelledby="boardModeLabel">
-    <button type="button" id="numberOnly" aria-pressed="true">번호만</button>
-    <button type="button" id="showMasked" aria-pressed="false">가린 이름 포함</button>
-   </div>
+   <label class="check" id="kioskSmsRow" hidden><input type="checkbox" id="kioskSmsOpt"><span>문자로 순번·입장 안내 받기 <small>선택</small></span></label>
    </div>
    <div class="actions flowBottom"><button type="button" id="prev">뒤로가기</button><button type="submit" class="primary">다음</button></div>
   </div>
@@ -1511,15 +1504,16 @@ dialog.arrival::backdrop{background:var(--surface);backdrop-filter:none}
   <h3>신청에 필요한 정보</h3>
   <p>현장 본인 확인과 호출에 응답하지 않은 방문자에게 연락하기 위해 휴대폰 번호를 필수로 수집합니다. 신청곡을 준비하기 위해 반주기 종류와 곡 번호를, 학생은 동명이인을 구분하기 위해 학년과 반을 수집합니다.</p>
   <p>모바일 신청은 순번 안내, 입장 호출 및 신청 관련 개별 안내를 위해 기기 알림 권한과 푸시 구독이 필요합니다. 푸시 주소, 공개키, 인증 정보 및 알림 표시 결과를 신청 처리 기간에만 이용합니다. 동의를 거부할 수 있으며 알림을 이용하지 않으려면 현장 키오스크에서 신청하세요. 기기 설정에서 권한을 철회할 수 있습니다.</p>
+  <h3>현장 순번 안내</h3>
+  <p>대기하는 동안 현장 방문자가 순번을 구분할 수 있도록 번호와 순서, 가린 이름, 휴대폰 끝 네 자리 또는 이메일 아이디 앞부분을 표시합니다. 표시에 동의하지 않으면 온라인 접수가 어렵습니다. 현장 운영자에게 문의해 주세요.</p>
   <h3>선택 사항</h3>
-  <p>키오스크에서 이메일을 입력하면 QR 입장권과 순번·입장 안내를 보냅니다. 이메일을 입력하지 않아도 화면에서 QR 입장권을 받을 수 있습니다. 모바일에서는 문자 안내를, 관리자 예약 추가에서는 문자 또는 이메일 안내를 선택할 수 있습니다. 선택한 연락처를 순번·입장 안내와 신청 관련 개별 연락에 이용합니다. 알림에는 광고를 넣지 않습니다.</p>
-  <p>안내 화면 표시에 동의하면 대기하는 동안 부스 방문자가 순번을 구분할 수 있도록 가린 이름과 휴대폰 끝 네 자리 또는 이메일 아이디 앞부분을 보여 줍니다. 거절하면 번호와 순서만 표시합니다. 현장 방문자에게 별도 보관·이용 권한을 주지 않습니다.</p>
+  <p>키오스크에서 이메일을 입력하면 QR 입장권과 순번·입장 안내를 보냅니다. 이메일을 입력하지 않아도 화면에서 QR 입장권을 받을 수 있습니다. 키오스크와 모바일에서는 문자 안내를, 관리자 예약 추가에서는 문자 또는 이메일 안내를 선택할 수 있습니다. 선택한 연락처를 순번·입장 안내와 신청 관련 개별 연락에 이용합니다. 알림에는 광고를 넣지 않습니다.</p>
   <p>모든 선택 항목은 거절해도 접수할 수 있으며 해당 기능만 이용할 수 없습니다.</p>
   <h3>보관과 삭제</h3>
   <p>취소·입장·응대 종료 시 신청자 정보를 삭제합니다. 보류 없이 다음 번호를 호출한 뒤에는 기존 신청자의 입장 확인에 필요한 번호, 입장권 검증값 및 모바일 복구 정보만 남깁니다. 미처리 신청은 24시간이 지나면 만료되고 이후 첫 조회·처리 때 운영 DB에서 삭제합니다. 자동 호출 메일이 접수되면 이메일을 먼저 삭제합니다. 노쇼 보류 중에는 기존 신청 기한 내에서만 신청 정보를 보관합니다. 노쇼 확정 시 신청 정보를 삭제하고 번호와 처리 시각만 최대 24시간 동안 남깁니다. 재입장 방지용 입장 기록은 명단 초기화 또는 24시간 만료 후 첫 처리 때 삭제합니다.</p>
   <p>브라우저 번호와 화면의 QR은 신청이 끝난 뒤 해당 페이지가 종료를 확인할 때 지웁니다. 브라우저 사이트 데이터를 직접 지우면 입장권을 다시 불러올 수 없습니다. 접속 보안과 과도한 요청 방지를 위해 IP 주소에서 계산한 해시값과 요청 횟수를 제한 시간 동안 사용합니다.</p>
   <h3>처리 서비스와 보호 조치</h3>
-  <p>GitHub Pages는 웹 화면을, OpenAI Sites는 접수 API와 대기 명단 보관을 담당합니다. 학교 검색어는 나이스 학교정보 조회에 사용합니다. 설정된 경우에만 SOLAPI가 문자를, Google Gmail이 이메일을 발송합니다. 기기 알림은 브라우저의 푸시 서비스가 전달합니다. 이 과정에서 해외 서버가 이용될 수 있습니다.</p>
+  <p>GitHub Pages는 웹 화면을, OpenAI Sites는 접수 API와 대기 명단 보관을 담당합니다. 학교 검색어는 나이스 학교정보 조회에 사용합니다. 이메일을 설정한 경우 Google Gmail로 발송합니다. 문자는 운영자가 기기의 메시지 앱에서 직접 보내며, 기기에 문자 내역이 남을 수 있습니다. 기기 알림은 브라우저의 푸시 서비스가 전달합니다. 이 과정에서 해외 서버가 이용될 수 있습니다.</p>
   <p>HTTPS로 통신하고 명단은 암호화해 저장합니다. 운영자는 관리자 인증 후에만 원본을 조회할 수 있습니다. 순번 안내 기기에는 동의 범위에 맞게 가린 정보만 전송합니다.</p>
   <h3>권리 행사와 문의</h3>
   <p>휴대폰 입장권의 ‘신청 취소’ 또는 부스 운영자를 통해 동의를 철회할 수 있습니다. 본인이나 법정대리인은 열람·정정·삭제 및 처리정지를 요청할 수 있습니다. 본인 확인을 위해 현장에서 입장권을 보여 주세요. 이메일에는 QR이나 비밀번호를 보내지 마세요.</p>
@@ -1956,24 +1950,26 @@ for(const btn of $('roles').children)btn.onclick=()=>{
   }
   showVisitStep('identity');
 };
-let maskedMode=false;
-function boardMode(show){
-  maskedMode=show;select('boardMode',show?$('showMasked'):$('numberOnly'));
-}
-$('numberOnly').onclick=()=>boardMode(false);
-$('showMasked').onclick=()=>boardMode(true);
 const staffEntry=()=>typeof assisted!=='undefined'&&assisted;
 const kioskTicketMail=()=>typeof pushSelection!=='function'&&!staffEntry();
+const kioskSms=()=>kioskTicketMail()&&!$('kioskSmsRow').hidden&&$('kioskSmsOpt').checked;
 const selectedChannel=()=>kioskTicketMail()&&!$('contact').value.trim()?'none':channel;
 function contactInfo(){
   txt('contactDecline','휴대폰 번호 이용에 동의하지 않으면 신청할 수 없습니다.'+(typeof pushSelection==='function'?'':' 이메일은 선택 사항입니다.'));
   $('privacy').hidden=true;txt('privacy','');
   txt('contactTermsTitle','연락처 수집·이용 약관');
   const extra=channel==='email'?' 이메일 주소는 '+(kioskTicketMail()?'QR 입장권 발송 및 ':'')+'순번·입장 안내와 신청 관련 연락에 사용합니다.':channel==='sms'?' 선택한 번호로 순번·입장 안내 문자를 보냅니다.':'';
-  txt('contactPurpose','ADK는 휴대폰 번호를 현장 본인 확인과 호출 미응답 시 연락에 사용합니다.'+extra);
+  txt('contactPurpose','ADK는 휴대폰 번호를 현장 본인 확인과 호출 미응답 시 연락에 사용합니다.'+extra+(kioskSms()?' 선택한 번호로 순번·입장 안내 문자를 보냅니다.':''));
 }
 function syncChannels(){
   if(kioskTicketMail()){
+    const smsReady=state.channels.includes('sms');
+    $('kioskSmsRow').hidden=!smsReady;
+    if(!smsReady&&$('kioskSmsOpt').checked){
+      $('kioskSmsOpt').checked=false;
+      if(!$('termsStep').hidden)showVisitStep('notify');
+      contactInfo();
+    }
     const ready=state.channels.includes('email');
     if(ready!==contactAuto){
       document.getElementById('keyboard')?.close();$('policy').close();
@@ -2009,7 +2005,6 @@ for(const btn of $('channels').children)btn.onclick=()=>{
   $('contact').placeholder='name@example.com';
   txt('contactLabel',kioskTicketMail()?'입장권 받을 이메일 · 선택':'이메일 주소');
   contactAuto=state.channels.includes(channel);contactInfo();
-  txt('showMasked','가린 이름·연락처 포함');boardMode(false);
   if(enabled&&!kioskTicketMail()&&btn.matches(':focus'))$('contact').focus();
 };
 function studentSeat(){
@@ -2086,10 +2081,10 @@ function terms(){
   $('extraRow').hidden=false;$('contactRow').hidden=false;
   txt('extraText',(role==='학생'?'동명이인 확인을 위한 학년·반과 ':'')+'신청곡 준비를 위한 반주기 종류 및 곡 번호 이용에 동의합니다.');
   const extra=channel==='email'?' 이메일로 '+(kioskTicketMail()?'입장권과 ':'')+'순번·입장 안내를 받겠습니다.':channel==='sms'?' 문자로 순번·입장 안내를 받겠습니다.':'';
-  txt('contactText','현장 확인과 호출 미응답 시 연락을 위한 휴대폰 번호 이용에 동의합니다.'+extra);
+  txt('contactText','현장 확인과 호출 미응답 시 연락을 위한 휴대폰 번호 이용에 동의합니다.'+extra+(kioskSms()?' 문자로 순번·입장 안내를 받겠습니다.':''));
   if(phone&&document.getElementById('pushOK'))document.getElementById('pushOK').checked=false;
   const detail=channel==='email'?'과 이메일 아이디 앞부분':'과 휴대폰 끝 네 자리';
-  txt('boardText',maskedMode?'현장 순번 안내 화면에 가린 이름'+detail+' 표시에 동의합니다.':'안내 화면에는 번호와 순서만 표시됩니다.');
+  txt('boardText','현장 순번 안내 화면에 가린 이름'+detail+' 표시에 동의합니다.');
   for(const el of visibleChecks())el.required=true;
   updateChecks();
   $('contact').blur();
@@ -2104,6 +2099,8 @@ function openRegistration(){
   $('issued').hidden=true;$('visit').hidden=false;$('submit').disabled=false;
   const direct=kioskTicketMail();
   $('channels').hidden=$('channelNote').hidden=direct;
+  $('kioskSmsRow').hidden=true;$('kioskSmsOpt').checked=false;
+  $('kioskSmsOpt').onchange=contactInfo;
   const first=Array.from($('channels').children).find(b=>b.dataset.channel===(direct?'email':'none'));
   first.click();syncChannels();choices.sync();lastTouch=Date.now();
   showVisitStep('roleStep');
@@ -2163,7 +2160,7 @@ $('visit').onsubmit=async e=>{
   if(typeof pushSelection==='function'&&(!push||!document.getElementById('pushOK').checked)){
     showVisitStep('notify');explainPush();return;
   }
-  const permission={version:'2026-12-18-phone',phone:$('consent').checked,age:$('ageOK').checked,collect:$('collectOK').checked,boardConfirmed:$('boardOK').checked,board:maskedMode,extra:$('extraOK').checked,push:!!push};
+  const permission={version:'2026-12-18-phone',phone:$('consent').checked,age:$('ageOK').checked,collect:$('collectOK').checked,boardConfirmed:$('boardOK').checked,board:true,sms:selectedChannel()==='sms'||kioskSms(),extra:$('extraOK').checked,push:!!push};
   $('submit').disabled=true;$('backToNotify').disabled=true;
   for(const id of [...checkIds,'allOK'])$(id).disabled=true;
   const active=request;
@@ -2174,7 +2171,7 @@ $('visit').onsubmit=async e=>{
     }
     if(active!==request||!$('enroll').open)return;
     const result=await submitRegistration({request,device:registrationDevice(),type:role,schoolProof:schoolPicker.proof,song:songPicker.value,name:$('name').value,group:$('group').value,
-      seat:studentSeat(),channel:selectedChannel(),phone:$('visitPhone').value,contact:selectedChannel()==='none'?'':channel==='sms'?$('visitPhone').value:$('contact').value,permission,push,autoDelivery:selectedChannel()!=='none'&&contactAuto,consent:selectedChannel()!=='none'&&$('consent').checked});
+      seat:studentSeat(),channel:selectedChannel(),phone:$('visitPhone').value,contact:selectedChannel()==='none'?'':channel==='sms'?$('visitPhone').value:$('contact').value,permission,push,autoDelivery:selectedChannel()==='email'&&contactAuto,consent:selectedChannel()!=='none'&&$('consent').checked});
     if(active!==request||!$('enroll').open)return;
     showReceipt(result,active);
   }catch(err){if(active===request){toast(err.message);$('submit').disabled=false}}finally{if(active===request){$('backToNotify').disabled=false;for(const id of [...checkIds,'allOK'])$(id).disabled=false}}
