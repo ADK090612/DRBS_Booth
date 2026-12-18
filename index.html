@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#ffffff">
 <meta name="kiosk-api" content="https://drhs-adk-kiosk.giftedwolf16.chatgpt.site">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-TwwoCo1/hpkG348BSehLf0/F/4WXFCIBeuiHXLZZprE=' 'sha256-uKMIJVF7Mjv01cY+wxOaEd2GDs9QC+sKHWeOmTW9U3w=' 'sha256-rCLNIiGqIwwm7MR9UkJlsLk4UW9fzRhRjbbyXmpdfX8=' 'sha256-U10tIptIHa2KMd2YezzcUo57RsIsPHHYNJhjJzEuO5k=' 'sha256-o3J6ZwrJUSgIECbCJ21WbtRFY3ieccmPpcmbpnur9pU='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; script-src 'sha256-npvgK8b75jzBoTMF9W7Ecc1jUQMWWeRN+LrgmJ4Vd7M=' 'sha256-GB/SXAog++1p/hwg3BADzZ303wt6m0J1mgNLxjXSLxU=' 'sha256-Fb/9+OJcFGlZ7+D6/hFe56SQtQt2JavnXu6kuZmg+jw=' 'sha256-rCLNIiGqIwwm7MR9UkJlsLk4UW9fzRhRjbbyXmpdfX8=' 'sha256-U10tIptIHa2KMd2YezzcUo57RsIsPHHYNJhjJzEuO5k=' 'sha256-o3J6ZwrJUSgIECbCJ21WbtRFY3ieccmPpcmbpnur9pU='; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://drhs-adk-kiosk.giftedwolf16.chatgpt.site; base-uri 'none'; form-action 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:">
 <title>ADK | 대륜고등학교 부스 모바일 신청</title>
 <meta name="description" content="대륜고등학교 ADK 노래방 부스의 대기 인원과 호출 번호를 확인하고 QR 입장권을 발급받으세요.">
 <meta name="referrer" content="no-referrer">
@@ -822,20 +822,20 @@ html.immersive,html.immersive body{width:100%;height:100%;overflow:hidden;oversc
 html.immersive {--head:0px}
 .immersive header,.immersive .mast {display:contents}
 .immersive .mast>*:not(#helpOpen),.immersive #home #listen {display:none!important}
-.immersive .mast #helpOpen {display:flex;position:fixed;top:max(12px,env(safe-area-inset-top));right:var(--gutter);z-index:5;min-width:48px;min-height:48px;gap:8px;padding-inline:10px;background:var(--paper);box-shadow:0 2px 10px #17295014}
+.immersive:not([data-device=board]) .mast #helpOpen {display:flex;position:fixed;top:max(12px,env(safe-area-inset-top));right:var(--gutter);z-index:5;min-width:48px;min-height:48px;gap:8px;padding-inline:10px;background:var(--paper);box-shadow:0 2px 10px #17295014}
 .immersive #heading,.immersive #station h2 {-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
 .immersive #home {min-height:100dvh;padding-top:max(48px,5dvh);padding-bottom:max(16px,env(safe-area-inset-bottom));gap:clamp(12px,2.4dvh,36px)}
 .immersive #home .hero {max-height:none}
 .immersive .stack {transform:translate(-4%,-1%) perspective(140cqw) rotateX(10deg) rotateY(-11deg) rotateZ(-9deg)}
 .immersive .entryActions {flex:none}
 .immersive .mode span {display:none}
-.immersive .mast #helpOpen {width:52px;right:calc(var(--gutter) + 12px);top:max(12px,env(safe-area-inset-top))}
+.immersive:not([data-device=board]) .mast #helpOpen {width:52px;right:calc(var(--gutter) + 12px);top:max(12px,env(safe-area-inset-top))}
 @media(orientation:portrait),(max-width:760px){
  .immersive #home .hero {padding-top:clamp(30px,4dvh,75px)}
  .immersive #home .stack {transform:translate(-1%,-3%) perspective(140cqw) rotateX(9deg) rotateY(-11deg) rotateZ(-8deg)}
 }
 @media(max-width:570px){
- .immersive .mast #helpOpen {width:46px;right:calc(var(--gutter) + 8px);top:9px}
+ .immersive:not([data-device=board]) .mast #helpOpen {width:46px;right:calc(var(--gutter) + 8px);top:9px}
  .immersive #home {padding-top:32px;gap:10px}
 }
 
@@ -1222,14 +1222,14 @@ html.immersive {--head:0px}
 #activePass{margin-block:auto;padding-bottom:4dvh}
 .phonePass{border-radius:30px;box-shadow:0 5px 30px #162d5610,inset 0 0 0 1px var(--thin);background:var(--paper);text-align:center;padding:clamp(20px,4dvh,46px) 0;overflow:hidden}
 .phonePass h1{font-size:clamp(1.28rem,5vw,1.62rem);margin:0 22px clamp(14px,2.6dvh,24px)}
-#phoneNumber{display:block;font-size:clamp(3.4rem,10dvh,6.8rem);font-weight:760;line-height:1.15;letter-spacing:-.045em}
-#position{display:inline-block;color:var(--blue);background:var(--blue-tint);font-size:1.08rem;font-weight:660;padding:9px 20px;border-radius:50px;margin-top:1.7dvh}
-#position.called{color:#fff;background:#1763db}
+.phonePass>strong{display:block;font-size:clamp(3.4rem,10dvh,6.8rem);font-weight:760;line-height:1.15;letter-spacing:-.045em}
+.phonePass .passPosition{display:inline-block;color:var(--blue);background:var(--blue-tint);font-size:1.08rem;font-weight:660;padding:9px 20px;border-radius:50px;margin-top:1.7dvh}
+.phonePass .passPosition.called{color:#fff;background:#1763db}
 .perforation{position:relative;border-top:2px dashed var(--thin);margin-block:clamp(16px,3.5dvh,38px)}
 .perforation:before,.perforation:after{content:'';position:absolute;width:28px;height:28px;border-radius:100%;background:var(--surface);border:1px solid var(--thin);top:-16px;left:-15px}
 .perforation:after{left:auto;right:-15px}
-#myQR{width:min(76%,37dvh,335px);aspect-ratio:1;display:block;image-rendering:pixelated;margin:auto;border-radius:16px}
-#mailResult:not(:empty){font-size:.94rem;margin:16px 16px 0}
+.phonePass img{width:min(76%,37dvh,335px);aspect-ratio:1;display:block;image-rendering:pixelated;margin:auto;border-radius:16px}
+.phonePass .passMail:not(:empty){font-size:.94rem;margin:16px 16px 0}
 #network{display:flex;gap:10px;align-items:center;justify-content:center;margin:0;font-size:.935rem}
 #retryMobile{color:var(--blue);padding:10px}
 #enroll .field input,#songPicker .field input{padding-right:14px}
@@ -1242,6 +1242,19 @@ html.immersive {--head:0px}
 #enroll .flowBottom button{white-space:normal}
 @media(min-width:590px){.phoneHome{padding-inline:28px}}
 @media(max-height:480px){#visit .flowHead{height:52px}#enroll .flowBottom{padding-block:6px}#enroll .flowBottom button{height:48px}}
+
+#mobileAlert{white-space:pre-wrap}
+dialog.arrival[open]{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;border-radius:0;animation:none;display:grid;place-items:center;background:var(--surface);color:var(--text)}
+dialog.arrival::backdrop{background:var(--surface);backdrop-filter:none}
+.arrival .phonePass,.arrival canvas{position:absolute;pointer-events:none}
+.arrival .phonePass{margin:0;will-change:transform,opacity}
+.arrival canvas{inset:0;width:100%;height:100%}
+.arrivalDone{display:grid;justify-items:center;gap:20px;font-size:clamp(1.7rem,7vw,2.4rem);font-weight:740;letter-spacing:-.045em;opacity:0;transform:translateY(12px) scale(.9);transition:opacity .25s,transform .5s cubic-bezier(.16,1,.3,1)}
+.arrivalDone:before,.arrivalDone:after{content:"";grid-row:1;grid-column:1}
+.arrivalDone:before{width:82px;height:82px;border-radius:50%;background:linear-gradient(145deg,#71b4ff,#3c60eb 75%);box-shadow:0 9px 40px #468eff47}
+.arrivalDone:after{width:33px;height:17px;align-self:center;margin-top:-6px;transform:rotate(-45deg);border-left:5px solid white;border-bottom:5px solid white;border-radius:2px}
+.arrival.confirmed .arrivalDone{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.arrivalDone{transition:none}}
 
 </style>
 
@@ -1315,10 +1328,10 @@ html.immersive {--head:0px}
   <div class="phonePass">
    <h1 id="passName">부스 입장권</h1>
    <p>내 대기 번호</p><strong id="phoneNumber"></strong>
-   <div id="position" role="status"></div>
+   <div id="position" class="passPosition" role="status"></div>
    <div class="perforation"></div>
    <img id="myQR" alt="입장용 QR 코드" draggable="false">
-   <p id="mailResult" role="status"></p>
+   <p id="mailResult" class="passMail" role="status"></p>
   </div>
   <button id="openWithdraw">신청 취소</button>
  </section>
@@ -1622,7 +1635,13 @@ const songPicker=(()=>{
   byId('browseAll').onclick=()=>{showAll=true;search()};
   byId('reloadSongs').onclick=open;
   byId('removeSong').onclick=()=>{selected(null);query.focus()};
-  byId('moreSongs').onclick=showMore;
+  byId('moreSongs').onclick=()=>{
+    const before=list.children.length;
+    showMore();
+    if(list.children.length===before)return;
+    const dy=Math.min(list.clientHeight*.45,list.children[before].offsetHeight*2);
+    list.scrollBy({top:dy,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  };
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
     editCallback=null;byId('songArea').append(panel);
@@ -1708,7 +1727,9 @@ function registrationDevice(){
   try{localStorage.setItem(storageKey,device)}catch{stored=false}
   return device;
 }
+let confirmation=null;
 function clearPass(){
+  confirmation=null;
   $('cancelMobile').close();$('mobileAlert').hidden=true;txt('mobileAlert','');
   displayed='';$('activePass').hidden=true;$('landing').hidden=false;
   $('myQR').removeAttribute('src');txt('phoneNumber','');txt('position','');txt('mailResult','');
@@ -1719,9 +1740,10 @@ function forget(old){
   device='';clearPass();removeSubscription();
 }
 function paintTicket(t){
+  if(t.receipt)confirmation={receipt:t.receipt,number:t.num};
   if(t.qr)$('myQR').src='data:image/png;base64,'+t.qr;
   displayed=t.id||'';$('openWithdraw').disabled=!displayed;
-  const alertText=t.notice?.kind==='custom'?t.notice.message:t.notice?.kind==='reminder'&&t.position>0?'부스에서 대기 순서를 확인해 주세요.':'';
+  const alertText=t.notice?.kind==='custom'||(t.notice?.kind==='call'&&t.position===0)?t.notice.message:t.notice?.kind==='reminder'&&t.position>0?'부스에서 대기 순서를 확인해 주세요.':'';
   $('mobileAlert').hidden=!alertText;txt('mobileAlert',alertText||'');
   $('landing').hidden=true;$('activePass').hidden=false;
   txt('phoneNumber',pad(t.num));
@@ -1764,10 +1786,14 @@ async function refresh(){
   const stale=()=>epoch!==generation||$('enroll').open;
   try{
     if(old){
-      const result=await api('mobile',{device:old,displayed});
+      const result=await api('mobile',{device:old,displayed,...confirmation});
       if(stale()||!Object.prototype.hasOwnProperty.call(result,'ticket'))return;
       txt('passName',result.title);
       if(result.ticket){paintTicket(result.ticket);return}
+      if(result.admitted&&confirmation&&displayed&&!$('activePass').hidden){
+        $('cancelMobile').close();
+        try{showAdmission()}catch{toast('입장 완료')}
+      }
       forget(old);prepareLanding(result);
     }
     const info=await api('state');
@@ -1793,6 +1819,99 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 window.addEventListener('pageshow',()=>{if(stored&&readKey()!==device){generation++;device=readKey();clearPass()}refresh()});
 document.addEventListener('DOMContentLoaded',refresh);
 setInterval(refresh,5000);
+</script>
+<!-- assets/arrival.js -->
+<script>
+'use strict';
+// Draw the tear at the actual perforation, across the two matching edges of the ticket.
+function showAdmission(){
+  const card=document.querySelector('.phonePass'),seam=card.querySelector('.perforation');
+  const rect=card.getBoundingClientRect(),cut=seam.getBoundingClientRect().top-rect.top+1;
+  const view=document.createElement('dialog');
+  view.className='arrival';view.setAttribute('aria-label','입장 완료');
+  const done=document.createElement('strong');
+  done.className='arrivalDone';done.textContent='입장 완료';view.append(done);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let frame,timer;
+  const close=()=>{
+    clearTimeout(timer);cancelAnimationFrame(frame);
+    if(view.open)view.close();
+    view.remove();
+  };
+  view.addEventListener('close',close,{once:true});
+  view.addEventListener('click',close);
+  document.body.append(view);view.showModal();
+  timer=setTimeout(close,reduced?1400:2550);
+  if(reduced||!rect.width||!rect.height){view.classList.add('confirmed');return}
+  const width=innerWidth,height=innerHeight,scale=Math.min(2,window.devicePixelRatio||1);
+  const x0=rect.left,y0=rect.top+cut,w=rect.width;
+  const edge=[];
+  for(let i=0;i<=88;i++)edge.push([w*i/88,cut+((i%2?1:-1)*Math.random()*3.4+Math.sin(i*.53)*1.2)]);
+  const halves=[-1,1].map(sign=>{
+    const part=card.cloneNode(true);
+    part.setAttribute('aria-hidden','true');
+    for(const child of part.querySelectorAll('[id]'))child.removeAttribute('id');
+    const far=sign<0?'0%':'100%';
+    const points=edge.map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',');
+    Object.assign(part.style,{width:w+'px',height:rect.height+'px',left:x0+'px',top:rect.top+'px',
+      transformOrigin:w+'px '+cut+'px',clipPath:'polygon(0 '+far+','+points+',100% '+far+')'});
+    view.append(part);
+    return part;
+  });
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+  canvas.setAttribute('aria-hidden','true');
+  view.append(canvas);
+  const ctx=canvas.getContext('2d');
+  if(!ctx){halves.forEach(p=>p.remove());view.classList.add('confirmed');return}
+  ctx.scale(scale,scale);
+  const colors=['#fff7ce','#ffcc74','#ffe7ac','#ffffff','#9ddfff','#83aaff'];
+  const dust=Array.from({length:Math.round(Math.min(w*1.3,620))},(_,i)=>{
+    const f=Math.random(),x=w*f,dir=Math.random()<.52?-1:1;
+    return {x:x0+x,y:y0+edge[Math.floor(f*88)][1]-cut,
+      start:100+430*f+Math.random()*75,vx:80+Math.random()*190-130,
+      vy:dir*(25+Math.random()**2*220)-45,size:.5+Math.random()**3*2.2,
+      life:.62+Math.random()*.95,phase:Math.random()*6.28,color:colors[i%colors.length]};
+  });
+  const clamp=x=>Math.max(0,Math.min(1,x)),start=performance.now();
+  function draw(now){
+    const ms=now-start,tear=clamp((ms-100)/430),fall=clamp((ms-515)/740);
+    const peel=tear*tear*(3-2*tear);
+    halves.forEach((part,i)=>{
+      const s=i===0?-1:1;
+      const dy=s*(fall*height*.38+fall*fall*height*.17);
+      const angle=-s*(peel*4.5+fall*11);
+      part.style.transform='translate3d('+(-s*fall*w*.15)+'px,'+dy+'px,0) rotate('+angle+'deg)';
+      part.style.opacity=1-clamp((fall-.15)*1.5);
+    });
+    ctx.clearRect(0,0,width,height);
+    if(tear>0&&tear<1){
+      const x=x0+w*tear;
+      const flash=ctx.createRadialGradient(x,y0,0,x,y0,50);
+      flash.addColorStop(0,'#fff');flash.addColorStop(.2,'#ffe6a2db');flash.addColorStop(1,'#ffcf6900');
+      ctx.fillStyle=flash;ctx.fillRect(x-50,y0-50,100,100);
+    }
+    for(const p of dust){
+      const t=(ms-p.start)/1000;
+      if(t<0||t>p.life)continue;
+      const drift=(1-Math.exp(-1.8*t))/1.8;
+      const x=p.x+p.vx*drift+26*t*t+8*t*Math.sin(t*7+p.phase);
+      const y=p.y+p.vy*drift+62*t*t;
+      const fade=1-t/p.life,glow=.75+.25*Math.sin(p.phase+t*18);
+      const r=p.size*(.5+.5*fade);
+      ctx.fillStyle=p.color;ctx.globalAlpha=fade*glow;
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+      if(p.size>1.7){
+        ctx.globalAlpha=fade*.14;ctx.beginPath();ctx.arc(x,y,r*2.6,0,Math.PI*2);ctx.fill();
+        ctx.globalAlpha=fade*glow*.62;ctx.fillRect(x-.45,y-3*r,.9,6*r);ctx.fillRect(x-2*r,y-.45,4*r,.9);
+      }
+    }
+    ctx.globalAlpha=1;
+    if(ms>=780)view.classList.add('confirmed');
+    if(ms<2390)frame=requestAnimationFrame(draw);else close();
+  }
+  draw(start);
+}
 </script>
 <!-- assets/registration.js -->
 <script>
